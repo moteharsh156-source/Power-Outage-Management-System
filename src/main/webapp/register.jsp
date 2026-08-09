@@ -37,7 +37,7 @@
 
 <hr>
 
-<input type = "submit" value = "register">
+<input type = "submit" value = "Register">
 <input type = "reset" value =  "Reset">
 
 <br><br>

@@ -12,42 +12,74 @@ import java.io.IOException;
 import com.project.dao.UserDAO;
 import com.project.model.User;
 
-
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-	
-	@Override
-	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		
-		resp.setContentType("text/html");
-		
-		String email = req.getParameter("email");
-		String password = req.getParameter("password");
-		
-		UserDAO dao = new UserDAO();
-		
-		User us = null;
-		
-		try {
-			us = dao.Login(email, password);
-			
-			HttpSession session = req.getSession();
-			if(us != null) {
-				session.setAttribute("us", us);
-				
-				resp.sendRedirect("Dashboard.jsp");
-			}
-			else {
-				req.setAttribute("msg", "Something went wrong :( ");
-				resp.sendRedirect("login.jsp");
-			}
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-		
-		
-	}
 
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        resp.setContentType("text/html");
+
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
+
+        UserDAO dao = new UserDAO();
+
+        try {
+
+            User user = dao.Login(email, password);
+
+            if (user != null) {
+
+                HttpSession session = req.getSession();
+
+                // Store complete user object
+                session.setAttribute("user", user);
+
+                // Store individual user details
+                session.setAttribute("name", user.getFull_name());
+                session.setAttribute("email", user.getEmail());
+                session.setAttribute("password", user.getPassword());
+                session.setAttribute("role", user.getRole());
+
+                // Redirect according to role
+                if (user.getRole().equalsIgnoreCase("Citizen")) {
+
+                    resp.sendRedirect("citizenDashboard.jsp");
+
+                } else if (user.getRole().equalsIgnoreCase("Technician")) {
+
+                    resp.sendRedirect("technicianDashboard.jsp");
+
+                } else if (user.getRole().equalsIgnoreCase("Admin")) {
+
+                    resp.sendRedirect("adminDashboard.jsp");
+
+                } else {
+
+                    // Unknown role
+                    session.setAttribute("msg", "Invalid user role");
+                    resp.sendRedirect("login.jsp");
+                }
+
+            } else {
+
+                // Invalid email/password
+                HttpSession session = req.getSession();
+                session.setAttribute("msg", "Invalid Email or Password");
+
+                resp.sendRedirect("login.jsp");
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            HttpSession session = req.getSession();
+            session.setAttribute("msg", "Something went wrong. Please try again.");
+
+            resp.sendRedirect("login.jsp");
+        }
+    }
 }

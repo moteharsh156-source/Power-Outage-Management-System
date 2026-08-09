@@ -23,9 +23,8 @@ public class DBConnection {
             url = properties.getProperty("db.url");
             username = properties.getProperty("db.username");
             password = properties.getProperty("db.password");
-
+            
             Class.forName("com.mysql.cj.jdbc.Driver");
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -33,8 +32,6 @@ public class DBConnection {
     }
 
     public static Connection establishConnection() throws Exception {
-
         return DriverManager.getConnection(url, username, password);
-
     }
 }
