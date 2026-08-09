@@ -10,11 +10,10 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 import com.project.dao.UserDAO;
-import com.project.model.User;
+import com.project.model.User;	
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
