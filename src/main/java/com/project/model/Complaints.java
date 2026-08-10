@@ -2,7 +2,7 @@ package com.project.model;
 
 import java.sql.Timestamp;
 
-public class Complaint {
+public class Complaints {
 	private int complaint_id;
 	private int user_id;
 	private String zone_type;

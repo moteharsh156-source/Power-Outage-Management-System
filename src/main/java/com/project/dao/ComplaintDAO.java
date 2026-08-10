@@ -6,16 +6,25 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.project.model.Complaint;
+import com.project.model.Complaints;
 import com.project.util.DBConnection;
 
 public class ComplaintDAO {
 
-    // REPORT / ADD COMPLAINT
-    public boolean report(Complaint cmp) throws Exception {
+    // =====================================================
+    // 1. REPORT COMPLAINT
+    // =====================================================
+
+    public boolean report(Complaints cmp) throws Exception {
+
         boolean status = false;
+
         Connection conn = DBConnection.establishConnection();
-        String query = "insert into complaints " + "(user_id, zone_type, sub_type, location, exact_address, description) " + "values (?, ?, ?, ?, ?, ?)";
+
+        String query = "INSERT INTO complaints "
+                + "(user_id, zone_type, sub_type, location, exact_address, description) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
         PreparedStatement ps = conn.prepareStatement(query);
 
         ps.setInt(1, cmp.getUser_id());
@@ -38,17 +47,28 @@ public class ComplaintDAO {
     }
 
 
-    // GET MY COMPLAINTS - CITIZEN
-    public List<Complaint> mycomplaints(int user_id) throws Exception {
-        List<Complaint> list = new ArrayList<>();
+    // =====================================================
+    // 2. GET MY COMPLAINTS - CITIZEN
+    // =====================================================
+
+    public List<Complaints> mycomplaints(int user_id) throws Exception {
+
+        List<Complaints> list = new ArrayList<Complaints>();
+
         Connection conn = DBConnection.establishConnection();
-        String query = "select * from complaints where user_id = ?";
+
+        String query = "SELECT * FROM complaints WHERE user_id = ?";
+
         PreparedStatement ps = conn.prepareStatement(query);
+
         ps.setInt(1, user_id);
+
         ResultSet rs = ps.executeQuery();
-        
+
         while (rs.next()) {
-            Complaint cmp = new Complaint();
+
+            Complaints cmp = new Complaints();
+
             cmp.setComplaint_id(rs.getInt("complaint_id"));
             cmp.setUser_id(rs.getInt("user_id"));
             cmp.setZone_type(rs.getString("zone_type"));
@@ -58,6 +78,7 @@ public class ComplaintDAO {
             cmp.setDescription(rs.getString("description"));
             cmp.setStatus(rs.getString("status"));
             cmp.setCreated_at(rs.getTimestamp("created_at"));
+
             list.add(cmp);
         }
 
@@ -68,32 +89,124 @@ public class ComplaintDAO {
         return list;
     }
 
-    // GET ALL COMPLAINTS - ADMIN
-    public List<Complaint> getAllComplaints() throws Exception {
-        List<Complaint> complaints = new ArrayList<>();
+
+    // =====================================================
+    // 3. SEARCH COMPLAINTS - TECHNICIAN
+    // =====================================================
+
+    public List<Complaints> searchcomplaints(
+            String complaint_id, String location) throws Exception {
+
+        List<Complaints> list = new ArrayList<Complaints>();
+
         Connection conn = DBConnection.establishConnection();
-        String query = "SELECT * FROM complaints";
-        PreparedStatement ps = conn.prepareStatement(query);
+
+        PreparedStatement ps;
+
+        // ---------------------------------------------
+        // Search by Complaint ID
+        // ---------------------------------------------
+
+        if (complaint_id != null && !complaint_id.trim().isEmpty()) {
+
+            String query =
+                    "SELECT * FROM complaints WHERE complaint_id = ?";
+
+            ps = conn.prepareStatement(query);
+
+            ps.setInt(1, Integer.parseInt(complaint_id));
+        }
+
+        // ---------------------------------------------
+        // Search by Location
+        // ---------------------------------------------
+
+        else if (location != null && !location.trim().isEmpty()) {
+
+            String query =
+                    "SELECT * FROM complaints WHERE location LIKE ?";
+
+            ps = conn.prepareStatement(query);
+
+            ps.setString(1, "%" + location + "%");
+        }
+
+        // ---------------------------------------------
+        // Nothing entered → show all complaints
+        // ---------------------------------------------
+
+        else {
+
+            String query =
+                    "SELECT * FROM complaints";
+
+            ps = conn.prepareStatement(query);
+        }
+
         ResultSet rs = ps.executeQuery();
 
         while (rs.next()) {
-            Complaint complaint = new Complaint();
-            complaint.setComplaint_id(rs.getInt("complaint_id"));
-            complaint.setUser_id(rs.getInt("user_id"));
-            complaint.setZone_type(rs.getString("zone_type"));
-            complaint.setSub_type(rs.getString("sub_type"));
-            complaint.setLocation(rs.getString("location"));
-            complaint.setExact_address(rs.getString("exact_address"));
-            complaint.setDescription(rs.getString("description"));
-            complaint.setStatus(rs.getString("status"));
-            complaint.setCreated_at(rs.getTimestamp("created_at"));
-            complaints.add(complaint);
+
+            Complaints cmp = new Complaints();
+
+            cmp.setComplaint_id(rs.getInt("complaint_id"));
+            cmp.setUser_id(rs.getInt("user_id"));
+            cmp.setZone_type(rs.getString("zone_type"));
+            cmp.setSub_type(rs.getString("sub_type"));
+            cmp.setLocation(rs.getString("location"));
+            cmp.setExact_address(rs.getString("exact_address"));
+            cmp.setDescription(rs.getString("description"));
+            cmp.setStatus(rs.getString("status"));
+            cmp.setCreated_at(rs.getTimestamp("created_at"));
+
+            list.add(cmp);
         }
 
         rs.close();
         ps.close();
         conn.close();
 
-        return complaints;
+        return list;
+    }
+
+
+    // =====================================================
+    // 4. GET ALL COMPLAINTS - ADMIN
+    // =====================================================
+
+    public List<Complaints> getAllComplaints() throws Exception {
+
+        List<Complaints> list = new ArrayList<Complaints>();
+
+        Connection conn = DBConnection.establishConnection();
+
+        String query = "SELECT * FROM complaints";
+
+        PreparedStatement ps = conn.prepareStatement(query);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+
+            Complaints cmp = new Complaints();
+
+            cmp.setComplaint_id(rs.getInt("complaint_id"));
+            cmp.setUser_id(rs.getInt("user_id"));
+            cmp.setZone_type(rs.getString("zone_type"));
+            cmp.setSub_type(rs.getString("sub_type"));
+            cmp.setLocation(rs.getString("location"));
+            cmp.setExact_address(rs.getString("exact_address"));
+            cmp.setDescription(rs.getString("description"));
+            cmp.setStatus(rs.getString("status"));
+            cmp.setCreated_at(rs.getTimestamp("created_at"));
+
+            list.add(cmp);
+        }
+
+        rs.close();
+        ps.close();
+        conn.close();
+
+        return list;
     }
 }

@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import jakarta.servlet.ServletException;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,8 +13,9 @@ import java.io.IOException;
 import java.util.List;
 
 import com.project.dao.ComplaintDAO;
-import com.project.model.Complaint;
+import com.project.model.Complaints;
 import com.project.model.User;
+
 
 @WebServlet("/ComplaintServlet")
 public class ComplaintServlet extends HttpServlet {
@@ -53,7 +55,7 @@ public class ComplaintServlet extends HttpServlet {
 		ComplaintDAO dao = new ComplaintDAO();
 		
 		try {
-			List<Complaint> list = dao.mycomplaints(user_id);
+			List<Complaints> list = dao.mycomplaints(user_id);
 			
 			req.setAttribute("complaints", list);
 			

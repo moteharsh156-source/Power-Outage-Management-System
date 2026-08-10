@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import jakarta.servlet.ServletException;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,8 +12,10 @@ import java.io.IOException;
 import java.util.Set;
 
 import com.project.dao.ComplaintDAO;
-import com.project.model.Complaint;
+
+import com.project.model.Complaints;
 import com.project.model.User;
+
 
 
 @WebServlet("/ReportServlet")
@@ -45,7 +48,7 @@ public class ReportServlet extends HttpServlet {
 			//getting only user_id 
 			int user_id = us.getUser_id();
 			
-			Complaint cmp = new Complaint();
+			Complaints cmp = new Complaints();
 			
 			cmp.setUser_id(user_id);
 			cmp.setZone_type(zone_type);

@@ -10,10 +10,11 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 import com.project.dao.UserDAO;
-import com.project.model.User;	
+import com.project.model.User;
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
+
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -27,56 +28,54 @@ public class LoginServlet extends HttpServlet {
 
         try {
 
-            User user = dao.Login(email, password);
+            User us = dao.Login(email, password);
 
-            if (user != null) {
+            if (us != null) {
 
                 HttpSession session = req.getSession();
 
-                // Store complete user object
-                session.setAttribute("user", user);
-
-                // Store individual user details
-                session.setAttribute("name", user.getFull_name());
-                session.setAttribute("email", user.getEmail());
-                session.setAttribute("password", user.getPassword());
-                session.setAttribute("role", user.getRole());
+                // Store logged-in user
+                session.setAttribute("us", us);
 
                 // Redirect according to role
-                if (user.getRole().equalsIgnoreCase("Citizen")) {
+                if (us.getRole().equalsIgnoreCase("Citizen")) {
 
-                    resp.sendRedirect("citizenDashboard.jsp");
+                    resp.sendRedirect("citizendashboard.jsp");
 
-                } else if (user.getRole().equalsIgnoreCase("Technician")) {
+                } 
+                else if (us.getRole().equalsIgnoreCase("Technician")) {
 
-                    resp.sendRedirect("technicianDashboard.jsp");
+                    resp.sendRedirect("techniciandashboard.jsp");
 
-                } else if (user.getRole().equalsIgnoreCase("Admin")) {
+                } 
+                else if (us.getRole().equalsIgnoreCase("Admin")) {
 
-                    resp.sendRedirect("adminDashboard.jsp");
+                    resp.sendRedirect("admindashboard.jsp");
 
-                } else {
+                } 
+                else {
 
-                    // Unknown role
                     session.setAttribute("msg", "Invalid user role");
                     resp.sendRedirect("login.jsp");
                 }
 
-            } else {
+            } 
+            else {
 
-                // Invalid email/password
                 HttpSession session = req.getSession();
                 session.setAttribute("msg", "Invalid Email or Password");
 
                 resp.sendRedirect("login.jsp");
             }
 
-        } catch (Exception e) {
+        } 
+        catch (Exception e) {
 
             e.printStackTrace();
 
             HttpSession session = req.getSession();
-            session.setAttribute("msg", "Something went wrong. Please try again.");
+            session.setAttribute("msg",
+                    "Something went wrong. Please try again.");
 
             resp.sendRedirect("login.jsp");
         }

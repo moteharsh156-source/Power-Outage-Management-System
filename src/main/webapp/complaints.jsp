@@ -43,7 +43,7 @@ List<Complaints> list = (List<Complaints>) request.getAttribute("complaints");
 <%= cmp.getSub_type()%>
 <br>
 <strong>Location :</strong>
-<%= cmp.getLoaction()%>
+<%= cmp.getLocation()%>
 <br>
 <strong>Address :</strong>
 <%= cmp.getExact_address()%>

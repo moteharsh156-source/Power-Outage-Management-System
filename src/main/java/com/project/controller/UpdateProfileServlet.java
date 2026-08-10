@@ -1,6 +1,7 @@
 package com.project.controller;
 
 import jakarta.servlet.ServletException;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,7 +11,6 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 import com.project.dao.UserDAO;
-import com.project.model.Complaint;
 import com.project.model.User;
 
 @WebServlet("/UpdateProfileServlet")
