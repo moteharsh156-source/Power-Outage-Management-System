@@ -68,7 +68,7 @@ for(Complaints cmp : list){
 <td><%=cmp.getExact_address() %>></td>
 <td><%=cmp.getStatus() %></td>
 <td><%= cmp.getCreated_at()%></td>
-<td><a href = "ComplaintServlet">view
+<td><a href = "ViewServlet?complaint_id=<%=cmp.getComplaint_id()%>">view
 </a></td>
 
 </tr>

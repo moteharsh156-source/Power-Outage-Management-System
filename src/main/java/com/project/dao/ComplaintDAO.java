@@ -209,4 +209,47 @@ public class ComplaintDAO {
 
         return list;
     }
+    
+    public Complaints getcomplaintId(int complaint_id) throws Exception {
+		
+    	Connection conn = DBConnection.establishConnection();
+    	
+    	String query = "Select * from complaints where complaint_id = ?";
+    	
+    	PreparedStatement ps = conn.prepareStatement(query);
+    	
+    	ps.setInt(1, complaint_id);
+    	
+    	ResultSet rs = ps.executeQuery();
+
+    	Complaints cmp = null;
+    	
+    	if(rs.next()) {
+    		
+    cmp = new Complaints();
+    		
+    		    cmp.setComplaint_id(rs.getInt("complaint_id"));
+            cmp.setUser_id(rs.getInt("user_id"));
+            cmp.setZone_type(rs.getString("zone_type"));
+            cmp.setSub_type(rs.getString("sub_type"));
+            cmp.setLocation(rs.getString("location"));
+            cmp.setExact_address(rs.getString("exact_address"));
+            cmp.setDescription(rs.getString("description"));
+            cmp.setStatus(rs.getString("status"));
+            cmp.setCreated_at(rs.getTimestamp("created_at"));
+    		
+    	}
+    	
+    	rs.close();
+    	ps.close();
+    	conn.close();
+    	
+    	return cmp;
+    	
+    }
+    
+    
+    
+    
+    
 }
