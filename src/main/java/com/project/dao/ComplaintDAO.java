@@ -249,6 +249,73 @@ public class ComplaintDAO {
     }
     
     
+    public List<Complaints> assignwork(int technician_id) throws Exception {
+		
+    	List<Complaints> list = new ArrayList<Complaints>();
+    	
+    	Connection conn = DBConnection.establishConnection();
+    	
+    	String query = "Select * from complaints where technician_id = ?";
+    	
+    	PreparedStatement ps = conn.prepareStatement(query);
+    	
+    ps.setInt(1, technician_id);
+    
+    ResultSet rs  = ps.executeQuery();
+    
+    Complaints cmp = null;
+    
+    while(rs.next()) {
+    	
+    	cmp = new Complaints();
+		
+	cmp.setComplaint_id(rs.getInt("complaint_id"));
+    cmp.setUser_id(rs.getInt("user_id"));
+    cmp.setZone_type(rs.getString("zone_type"));
+    cmp.setSub_type(rs.getString("sub_type"));
+    cmp.setLocation(rs.getString("location"));
+    cmp.setExact_address(rs.getString("exact_address"));
+    cmp.setDescription(rs.getString("description"));
+    cmp.setStatus(rs.getString("status"));
+    cmp.setCreated_at(rs.getTimestamp("created_at"));
+    	
+    	list.add(cmp);
+   
+    }
+    	
+    	return list;
+    	
+    }
+    
+    public boolean updatestatus(int complaint_id , int technician_id , String status) throws Exception {
+		
+    	boolean result = false;
+    	
+    	Connection conn = DBConnection.establishConnection();
+    	
+    	String query = "Update complaints set status = ? where complaint_id = ? and technician_id = ?";
+    	
+    PreparedStatement ps = conn.prepareStatement(query);
+    
+    ps.setString(1, status);
+    ps.setInt(2, complaint_id);
+    ps.setInt(3, technician_id);
+ 
+    int row = ps.executeUpdate();
+    
+    if (row > 0) {
+    	
+    	result = true;
+    }
+    	
+    ps.close();
+    conn.close();
+    	
+    	return result;
+    	
+    }
+    
+    
     
     
     

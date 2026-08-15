@@ -144,42 +144,45 @@ if(us == null){
 
 <br>
 
-<!-- HOME -->
+
 <a href="techniciandashboard.jsp">
     <button>Home</button>
 </a>
 
 <br><br>
 
-<!-- COMPLAINTS -->
+
 <a href="techniciandashboard.jsp?page=complaints">
     <button>Complaints</button>
 </a>
 
 <br><br>
 
-<!-- SEARCH COMPLAINTS -->
 <a href="techniciandashboard.jsp?page=search">
     <button>Search Complaints</button>
 </a>
 
 <br><br>
 
-<!-- PROFILE -->
+<a href="AssignWorkServlet">
+    <button>Assigned Work</button>
+</a>
+
+<br><br>
+
 <a href="techniciandashboard.jsp?page=profile">
     <button>My Profile</button>
 </a>
 
 <br><br>
 
-<!-- UPDATE PROFILE -->
+
 <a href="techniciandashboard.jsp?page=update">
     <button>Update Profile</button>
 </a>
 
 <br><br>
 
-<!-- LOGOUT -->
 <a href="LogoutServlet">
     <button>Logout</button>
 </a>
@@ -192,7 +195,7 @@ String pagename = request.getParameter("page");
 
 if(pagename == null){
     
-    // HOME
+    
 %>
 
     <h2>Technician Home</h2>
@@ -222,6 +225,18 @@ else if(pagename.equals("search")){
 
 <%
 }
+
+
+else if(pagename.equals("assigned")){
+
+%>
+
+    <jsp:include page="assignwork.jsp"/>
+
+<%
+}
+
+
 else if(pagename.equals("profile")){
 
 %>
@@ -234,7 +249,7 @@ else if(pagename.equals("update")){
 
 %>
 
-    <jsp:include page="technicianupdate.jsp"/>
+    <jsp:include page="updateprofile.jsp"/>
 
 <%
 }
